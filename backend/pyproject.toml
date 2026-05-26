@@ -1,0 +1,25 @@
+[tool.poetry]
+name = "leadops-ai-automation-suite-backend"
+version = "0.1.0"
+description = "FastAPI backend for the LeadOps AI Automation Suite portfolio project"
+authors = []
+packages = [
+  { include = "data" },
+  { include = "models" },
+  { include = "routes" },
+  { include = "schemas" },
+  { include = "services" }
+]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.115.12"
+uvicorn = { version = "^0.34.2", extras = ["standard"] }
+pydantic = "^2.11.5"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.5"
+
+[build-system]
+requires = ["poetry-core>=1.8.0"]
+build-backend = "poetry.core.masonry.api"

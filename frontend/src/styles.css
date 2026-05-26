@@ -1,0 +1,394 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f1ea;
+  --panel: rgba(255, 252, 247, 0.88);
+  --panel-strong: #fffaf2;
+  --ink: #1c1f18;
+  --muted: #697166;
+  --line: rgba(28, 31, 24, 0.1);
+  --accent: #0b7a75;
+  --accent-soft: rgba(11, 122, 117, 0.12);
+  --hot: #b2401d;
+  --qualified: #2f6f3e;
+  --nurture: #7a6518;
+  --shadow: 0 24px 80px rgba(39, 36, 28, 0.1);
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(11, 122, 117, 0.18), transparent 28%),
+    radial-gradient(circle at top right, rgba(178, 64, 29, 0.18), transparent 25%),
+    linear-gradient(180deg, #f6f4ee 0%, #efe8db 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(1360px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.7fr 0.9fr;
+  gap: 18px;
+  align-items: stretch;
+  margin-bottom: 22px;
+}
+
+.hero > div,
+.hero-stat,
+.panel,
+.metric-card {
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.hero > div:first-child {
+  padding: 28px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(255, 250, 242, 0.92), rgba(248, 243, 233, 0.82));
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(2.3rem, 4vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.hero-copy {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--muted);
+}
+
+.hero-stat {
+  border-radius: 28px;
+  padding: 28px;
+  background: linear-gradient(160deg, #123c39, #0d5b56);
+  color: #f4f7f4;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-stat span,
+.eyebrow,
+.metric-label,
+.detail-block span,
+.workflow-summary span {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+}
+
+.hero-stat strong {
+  font-size: 4rem;
+  line-height: 1;
+  margin: 8px 0;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.metric-card {
+  border-radius: 22px;
+  padding: 20px;
+  background: var(--panel);
+}
+
+.metric-value {
+  display: block;
+  margin: 12px 0 8px;
+  font-size: 2rem;
+}
+
+.metric-hint,
+.metric-label,
+.empty-state,
+.detail-block p,
+.workflow-notes p,
+.activity-item span {
+  color: var(--muted);
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 18px;
+}
+
+.content-main,
+.content-side {
+  display: grid;
+  gap: 18px;
+}
+
+.panel {
+  background: var(--panel);
+  border-radius: 24px;
+  padding: 22px;
+}
+
+.panel-highlight {
+  background:
+    linear-gradient(135deg, rgba(11, 122, 117, 0.12), rgba(255, 252, 247, 0.96)),
+    var(--panel);
+}
+
+.panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.panel h2 {
+  margin: 4px 0 0;
+  font-size: 1.35rem;
+}
+
+.primary-button,
+.secondary-button {
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 120ms ease, opacity 120ms ease, background 120ms ease;
+}
+
+.primary-button {
+  background: var(--ink);
+  color: white;
+  padding: 12px 18px;
+}
+
+.secondary-button {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 10px 14px;
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+  transform: translateY(-1px);
+}
+
+.primary-button:disabled,
+.secondary-button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+  transform: none;
+}
+
+.workflow-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.workflow-summary div,
+.detail-block {
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px;
+}
+
+.workflow-summary strong,
+.detail-block strong {
+  display: block;
+  margin-top: 6px;
+}
+
+.workflow-notes {
+  display: grid;
+  gap: 8px;
+}
+
+.workflow-notes p {
+  margin: 0;
+}
+
+.table-shell {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+th,
+td {
+  padding: 14px 10px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+thead th {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.account-cell {
+  display: grid;
+  gap: 4px;
+}
+
+.account-cell span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.table-row-clickable {
+  cursor: pointer;
+}
+
+.table-row-clickable:hover {
+  background: rgba(11, 122, 117, 0.04);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.badge-hot {
+  background: rgba(178, 64, 29, 0.12);
+  color: var(--hot);
+}
+
+.badge-qualified {
+  background: rgba(47, 111, 62, 0.12);
+  color: var(--qualified);
+}
+
+.badge-nurture,
+.badge-new {
+  background: rgba(122, 101, 24, 0.14);
+  color: var(--nurture);
+}
+
+.action-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.detail-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.detail-block p {
+  margin: 6px 0 0;
+}
+
+.activity-list {
+  display: grid;
+  gap: 14px;
+}
+
+.activity-item {
+  display: grid;
+  grid-template-columns: 10px 1fr;
+  gap: 12px;
+}
+
+.activity-item p {
+  margin: 0 0 4px;
+}
+
+.activity-marker {
+  width: 10px;
+  border-radius: 999px;
+  min-height: 100%;
+}
+
+.activity-system,
+.activity-crm {
+  background: var(--accent);
+}
+
+.activity-qualification {
+  background: var(--qualified);
+}
+
+.activity-outreach {
+  background: var(--hot);
+}
+
+.error-banner {
+  margin: 0 0 18px;
+  padding: 14px 18px;
+  background: rgba(178, 64, 29, 0.12);
+  border: 1px solid rgba(178, 64, 29, 0.2);
+  border-radius: 14px;
+  color: var(--hot);
+}
+
+@media (max-width: 1100px) {
+  .hero,
+  .content-grid,
+  .metrics-grid,
+  .workflow-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    width: min(100% - 20px, 1360px);
+    padding-top: 20px;
+  }
+
+  .panel,
+  .hero > div:first-child,
+  .hero-stat,
+  .metric-card {
+    border-radius: 20px;
+    padding: 18px;
+  }
+
+  .panel-header {
+    flex-direction: column;
+  }
+
+  th,
+  td {
+    min-width: 160px;
+  }
+}
