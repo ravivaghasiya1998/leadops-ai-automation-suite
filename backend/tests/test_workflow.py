@@ -1,31 +1,53 @@
 import unittest
 
+from sqlalchemy import delete
+
 from data.seed import get_seed_leads
-from models.model import Lead
-from services.service import leadops_service
+from database import session_scope
+from models.model import ActivityItem, Lead, User, UserSession, WorkflowRun
+from services.service import (
+    create_tables,
+    login_user,
+    qualify_single_lead,
+    register_user,
+    run_automation,
+    seed_initial_data,
+)
 
 
 class WorkflowTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        create_tables()
+        seed_initial_data()
+
+    def setUp(self):
+        with session_scope() as session:
+            session.execute(delete(ActivityItem))
+            session.execute(delete(WorkflowRun))
+            session.execute(delete(UserSession))
+            session.execute(delete(User).where(User.email == "workflow-test@leadops-suite.com"))
+            session.execute(delete(Lead))
+            for item in get_seed_leads():
+                session.add(Lead(**item))
+
     def test_workflow_processes_selected_leads(self):
-        leads = [Lead(**item) for item in get_seed_leads()]
-        original_service_leads = leadops_service.leads
-        original_runs = leadops_service.workflow_runs
-        original_activity = leadops_service.activity
+        register_user("workflow-test@leadops-suite.com", "Workflow Test", "DemoPass123!")
+        auth = login_user("workflow-test@leadops-suite.com", "DemoPass123!")
 
-        try:
-            leadops_service.leads = leads
-            leadops_service.workflow_runs = []
-            leadops_service.activity = []
-            result = leadops_service.run_automation(lead_ids=["lead-101", "lead-102"])
+        class DummyUser:
+            id = auth["user"]["id"]
 
-            self.assertEqual(result["workflow"]["processed_count"], 2)
-            self.assertEqual(result["workflow"]["synced_count"], 2)
-            self.assertEqual(len(result["processed_leads"]), 2)
-            self.assertTrue(all(lead.qualification for lead in leads if lead.id in {"lead-101", "lead-102"}))
-        finally:
-            leadops_service.leads = original_service_leads
-            leadops_service.workflow_runs = original_runs
-            leadops_service.activity = original_activity
+        result = run_automation(user=DummyUser(), lead_ids=["lead-101", "lead-102"])
+
+        self.assertEqual(result["workflow"]["processed_count"], 2)
+        self.assertEqual(result["workflow"]["synced_count"], 2)
+        self.assertEqual(len(result["processed_leads"]), 2)
+        self.assertTrue(all(item["outreach"] for item in result["processed_leads"]))
+
+    def test_single_lead_qualification_persists(self):
+        result = qualify_single_lead("lead-101")
+        self.assertIn("score", result["lead"]["qualification"])
 
 
 if __name__ == "__main__":

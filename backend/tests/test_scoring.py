@@ -1,7 +1,7 @@
 import unittest
 
 from data.seed import get_seed_leads
-from services.service import qualify_lead
+from services.service import hash_password, qualify_lead, verify_password
 
 
 class ScoringTests(unittest.TestCase):
@@ -22,6 +22,11 @@ class ScoringTests(unittest.TestCase):
 
         self.assertLess(result["score"], 65)
         self.assertEqual(result["tier"], "nurture")
+
+    def test_password_hashing_roundtrip(self):
+        digest = hash_password("DemoPass123!")
+        self.assertTrue(verify_password("DemoPass123!", digest))
+        self.assertFalse(verify_password("wrong-password", digest))
 
 
 if __name__ == "__main__":

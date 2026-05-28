@@ -2,24 +2,23 @@
 
 LeadOps AI Automation Suite is a portfolio-ready full-stack project for showcasing AI-assisted business workflow automation.
 
-The product simulates a realistic B2B lead-operations workflow:
+The application models a realistic B2B lead-operations workflow:
 
 - intake leads from different channels
 - score and qualify them against an ICP
-- generate tailored outreach
-- simulate CRM sync and follow-up routing
+- generate tailored outreach with an optional OpenAI-backed path
+- persist CRM sync, workflow runs, and activity history
+- secure the workspace with token-based authentication
 - expose operational metrics through a React dashboard
 
-## Why this project works as a portfolio project
+## Stack
 
-This project demonstrates the type of business automation work companies often need:
-
-- Python backend and business logic
-- REST API design
-- React dashboard
-- async-style operational workflow simulation
-- AI-assisted lead qualification and messaging
-- clean separation between frontend, API, and domain logic
+- React + Vite frontend
+- FastAPI backend
+- SQLAlchemy persistence
+- PostgreSQL via Docker Compose
+- Token-based auth with persisted user sessions
+- Optional OpenAI Responses API integration for outreach generation
 
 ## Directory tree
 
@@ -27,8 +26,10 @@ This project demonstrates the type of business automation work companies often n
 leadops-ai-automation-suite
 ├── backend
 │   ├── app.py
+│   ├── config.py
 │   ├── data
 │   │   └── seed.py
+│   ├── database.py
 │   ├── models
 │   │   └── model.py
 │   ├── routes
@@ -40,7 +41,9 @@ leadops-ai-automation-suite
 │   └── tests
 │       ├── test_scoring.py
 │       └── test_workflow.py
+├── docker-compose.yml
 ├── frontend
+│   ├── Dockerfile
 │   ├── index.html
 │   ├── package.json
 │   ├── vite.config.js
@@ -56,11 +59,26 @@ leadops-ai-automation-suite
 └── README.md
 ```
 
-## Backend
+## Quick start with Docker
 
-The backend is implemented with FastAPI and managed with Poetry.
+```bash
+cd /workspace/leadops-ai-automation-suite
+cp .env.example .env
+docker compose up --build
+```
 
-### Run backend
+Services:
+
+- frontend: `http://localhost:5173`
+- backend: `http://localhost:8000`
+- postgres: `localhost:5432`
+
+Default demo credentials:
+
+- email: `demo@leadops-suite.com`
+- password: `DemoPass123!`
+
+## Local backend
 
 ```bash
 cd /workspace/leadops-ai-automation-suite/backend
@@ -68,27 +86,19 @@ poetry install
 poetry run uvicorn app:app --reload
 ```
 
-The API starts on `http://localhost:8000`.
+Environment variables:
 
-You can also start it through `app.py`:
-
-```bash
-cd /workspace/leadops-ai-automation-suite/backend
-poetry run python app.py
-```
-
-### Run backend tests
-
-```bash
-cd /workspace/leadops-ai-automation-suite/backend
-python3 -m unittest discover -s tests
-```
+- `DATABASE_URL`: defaults to local SQLite for convenience, while Docker Compose uses PostgreSQL
+- `AUTH_SECRET`: token-signing secret
+- `LLM_PROVIDER`: use `mock`, `openai`, or `azure`
+- `OPENAI_API_KEY`: required only when `LLM_PROVIDER=openai`
+- `OPENAI_MODEL`: model used for direct OpenAI outreach generation
+- `AZURE_OPENAI_API_KEY`: required when `LLM_PROVIDER=azure`
+- `AZURE_OPENAI_ENDPOINT`: your Azure OpenAI endpoint, for example `https://your-resource.openai.azure.com/`
+- `AZURE_OPENAI_API_VERSION`: Azure API version; defaults to `preview`
+- `AZURE_OPENAI_DEPLOYMENT`: your Azure deployment name; this is what the SDK sends as the `model`
 
 ## Frontend
-
-The frontend is a React app prepared for Vite.
-
-### Run frontend
 
 ```bash
 cd /workspace/leadops-ai-automation-suite/frontend
@@ -108,5 +118,13 @@ VITE_API_BASE_URL=http://localhost:8000 npm run dev
 
 - Built a lead-qualification and outreach automation platform for B2B sales operations.
 - Designed scoring logic that combines ICP fit, budget, urgency, engagement, and data quality.
-- Implemented a Python REST backend with mock integrations for CRM sync and task routing.
-- Built a React operations dashboard to inspect leads, workflow runs, and generated outreach.
+- Implemented a FastAPI backend with SQLAlchemy persistence and token-based authentication.
+- Added Docker Compose for one-command startup with PostgreSQL, backend API, and frontend app.
+- Integrated optional OpenAI- and Azure OpenAI-backed outreach generation with a safe fallback mode when no provider is configured.
+
+## Tests
+
+```bash
+cd /workspace/leadops-ai-automation-suite/backend
+poetry run python -m unittest discover -s tests
+```

@@ -4,7 +4,7 @@ function scoreBadge(lead) {
   return (
     <span className={`badge badge-${tier}`}>
       {score}
-      {score !== "-" ? ` · ${tier}` : ""}
+      {score !== "-" ? ` - ${tier}` : ""}
     </span>
   );
 }
@@ -37,7 +37,7 @@ export default function LeadTable({ leads, onLeadSelect, onQualify, onOutreach, 
                   <div className="account-cell">
                     <strong>{lead.company}</strong>
                     <span>
-                      {lead.name} · {lead.role}
+                      {lead.name} - {lead.role}
                     </span>
                   </div>
                 </td>
